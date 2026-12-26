@@ -34,6 +34,10 @@
   <section class="scene" id="remote"><div class="words"><h2>Your phone is the remote.</h2><p>It types and listens too. Say what you want to see.</p></div><img class="still" src="/media/phone-remote.jpg" srcset="/media/small/phone-remote.jpg 640w, /media/phone-remote.jpg 1280w" sizes="(max-width: 1100px) 92vw, 1100px" alt="" loading="lazy" width="1280" height="720"></section>
   <section class="scene" id="send"><div class="words"><h2>Press play here. Watch it there.</h2><p>The phone's browser blocks the ads and sends just the video.</p></div><img class="still" src="/media/phone-play.jpg" srcset="/media/small/phone-play.jpg 640w, /media/phone-play.jpg 1280w" sizes="(max-width: 1100px) 92vw, 1100px" alt="" loading="lazy" width="1280" height="720"></section>
   <section class="scene" id="photos"><div class="words"><h2>Your photos, big.</h2><p>Swipe on the phone, and the TV follows.</p></div><img class="still" src="/media/phone-photos.jpg" srcset="/media/small/phone-photos.jpg 640w, /media/phone-photos.jpg 1280w" sizes="(max-width: 1100px) 92vw, 1100px" alt="" loading="lazy" width="1280" height="720"></section>
+  <section class="reel" id="the-film">
+    <h2>The whole thing in 46 seconds.</h2>
+    <div class="frame"><video controls playsinline preload="none" poster="/media/film.webp" width="1920" height="1080" aria-label="The film about Dog on Loop TV"><source src="/media/film.mp4" type="video/mp4"></video><button class="key" id="sound" hidden>Turn on the sound</button></div>
+  </section>
   <section class="scene last" id="install"><div class="words"><h2>On your TV with two taps.</h2><p>All you need is an Android phone and a TV with Android TV or Google TV, on the same Wi-Fi.</p></div><img class="still" src="/media/install.jpg" srcset="/media/small/install.jpg 640w, /media/install.jpg 1280w" sizes="(max-width: 1100px) 92vw, 1100px" alt="The dog appears on the TV, pixel by pixel, while Dog on Loop is installed" loading="lazy" width="1280" height="720"></section>
 </div>
 
@@ -62,7 +66,7 @@
 <footer><div><div><nav><a href="/docs/">Docs</a><a href="https://github.com/dogonloop/dog-on-loop-tv">GitHub</a><a href="https://github.com/dogonloop/dog-on-loop-walls">Wallpapers</a><a href="https://dogonloop.com">dogonloop.com</a></nav></div>
 <div><p>The wallpapers were made by artists, studios and fans, and belong to them. <a href="https://github.com/dogonloop/dog-on-loop-walls#readme">See where each one comes from</a>. Did you make one? Tell us, and your name goes in or the picture comes out.</p><p>The robot film on the TV is “Charge” by <a href="https://studio.blender.org/films/charge/">Blender Studio</a>. The room is furnished with models from <a href="https://polyhaven.com">Poly Haven</a>, and the holiday photos come from <a href="https://unsplash.com">Unsplash</a>.</p><p>Dog on Loop isn't connected to Google, Sony, or any of the apps and series you see here. Their names and logos are theirs.</p></div></div></footer>
 
-<dialog id="cinema" aria-label="The film"><button class="key quiet" id="shut">Close</button><video controls playsinline preload="none" poster="/media/share.jpg"></video></dialog>
+<dialog id="cinema" aria-label="The film"><button class="key quiet" id="shut">Close</button><video controls playsinline preload="none" poster="/media/film.webp"></video></dialog>
 <script src="/stage.js"></script><script src="/site.js"></script>
 </body>
 </html>
