@@ -1,0 +1,45 @@
+{
+  "cleanUrls": false,
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/phone/",
+      "destination": "https://github.com/dogonloop/dog-on-loop-tv/releases/latest/download/dog-on-loop-phone.apk",
+      "permanent": false
+    },
+    {
+      "source": "/tv/",
+      "destination": "https://github.com/dogonloop/dog-on-loop-tv/releases/latest/download/dog-on-loop-tv.apk",
+      "permanent": false
+    },
+    {
+      "source": "/windows/",
+      "destination": "https://github.com/dogonloop/dog-on-loop-tv/releases/latest/download/dog-on-loop-tv-windows.zip",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(media|fonts)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
+  ]
+}

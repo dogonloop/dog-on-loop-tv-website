@@ -1,0 +1,7 @@
+# Dog on Loop TV
+
+> A free, open source home screen for Android TV and Google TV (Android 6 or newer): live wallpapers, lyrics, the phone as remote, and a way back to the original home screen at any time.
+
+- [Install it for someone](https://tv.dogonloop.com/install.md): steps and commands for AI assistants, also as MCP tools
+- [Docs](https://tv.dogonloop.com/docs/): every feature, switching back, problems, privacy
+- [Source code](https://github.com/dogonloop/dog-on-loop-tv)

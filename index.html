@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dog on Loop TV: a new home screen for your Android TV</title>
+<meta name="description" content="A free, open source home screen for Android TVs. 109 live wallpapers, your apps, your phone as the remote, and you can switch back to your old TV at any time.">
+<link rel="canonical" href="https://tv.dogonloop.com/">
+<meta property="og:title" content="Your TV is boring. Wake it up."><meta property="og:description" content="Dog on Loop TV: a free, open source home screen for Android TVs."><meta property="og:image" content="https://tv.dogonloop.com/media/share.jpg"><meta property="og:url" content="https://tv.dogonloop.com/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000"><link rel="icon" href="/media/icon.png"><link rel="apple-touch-icon" href="/media/icon.png"><link rel="alternate" type="text/markdown" href="/install.md" title="Installation for AI assistants">
+<link rel="preload" as="font" href="/fonts/outfit700.woff2" crossorigin><link rel="preload" as="image" href="/media/room-off.jpg" media="(min-width: 901px)"><link rel="preload" as="image" href="/media/room-off-s.jpg" media="(max-width: 900px)"><link rel="stylesheet" href="/style.css"><script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#install">Skip to the installation</a>
+<header class="top"><a class="name" href="/"><img src="/media/dog.png" alt="" width="34" height="34">Dog on Loop TV</a><a href="/docs/">Docs</a><a class="hide" href="https://github.com/dogonloop/dog-on-loop-tv">GitHub</a><a class="go" href="#install">Install</a></header>
+
+<main>
+<div class="story" id="story">
+  <div class="stage" id="stage" aria-hidden="true">
+    <div class="glow" id="glow"><i></i><i></i></div>
+    <div class="world" id="world">
+      <div class="room" id="room"><img class="off" src="/media/room-off.jpg" srcset="/media/room-off-s.jpg 1280w, /media/room-off.jpg 2560w" sizes="(max-width: 900px) 1280px, 100vw" alt="" fetchpriority="high"><img class="lit" id="lit" src="/media/room-on.jpg" srcset="/media/room-on-s.jpg 1280w, /media/room-on.jpg 2560w" sizes="(max-width: 900px) 1280px, 100vw" alt="" loading="lazy"></div>
+    </div>
+    <div class="tv" id="tv"><canvas id="opening" width="1280" height="720"></canvas><video muted loop playsinline preload="none"></video><video muted loop playsinline preload="none"></video></div>
+    <div class="phone" id="phone"><div><video muted loop playsinline preload="none"></video><video muted loop playsinline preload="none"></video></div></div>
+  </div>
+  <section class="scene" id="boring"><div class="words"><h1>Your TV is boring.</h1><p class="hint" id="hint">Scroll to wake it up</p></div><img class="still" src="/media/still-off.jpg" alt="A dark TV in a living room at night" loading="lazy" width="1280" height="720"></section>
+  <section class="scene long" id="wake"><img class="still" src="/media/opening.jpg" alt="Sparks on the TV form the name Alex" loading="lazy" width="1280" height="720"></section>
+  <section class="scene" id="better"><div class="words"><h2>Much better.</h2><p>A new home screen for Android TVs. Free and open source, and your old one is never gone.</p><p><button class="link" id="film">Watch the film</button></p></div><img class="still" src="/media/home.jpg" alt="" loading="lazy" width="1280" height="720"></section>
+  <section class="scene" id="walls"><div class="words"><h2>Walls that live.</h2><p>109 wallpapers with depth, sparks and weather. The light in your room changes with them.</p></div><img class="still" src="/media/walls.jpg" alt="" loading="lazy" width="1280" height="720"></section>
+  <section class="scene" id="tonight"><div class="words"><h2>Something good tonight.</h2><p>Films, series and anime, and which of your apps has them. Can't decide? It picks one.</p></div><img class="still" src="/media/discover.jpg" alt="" loading="lazy" width="1280" height="720"></section>
+  <section class="scene" id="sing"><div class="words"><h2>Sing along.</h2><p>Play any song. The TV takes on the colours of its cover and shows you the words.</p></div><img class="still" src="/media/karaoke.jpg" alt="" loading="lazy" width="1280" height="720"></section>
+  <section class="scene" id="remote"><div class="words"><h2>Your phone is the remote.</h2><p>It types and listens too. Say what you want to see.</p></div><img class="still" src="/media/phone-remote.jpg" alt="" loading="lazy" width="1280" height="720"></section>
+  <section class="scene" id="send"><div class="words"><h2>Press play here. Watch it there.</h2><p>The phone's browser blocks the ads and sends just the video.</p></div><img class="still" src="/media/phone-play.jpg" alt="" loading="lazy" width="1280" height="720"></section>
+  <section class="scene" id="photos"><div class="words"><h2>Your photos, big.</h2><p>Swipe on the phone, and the TV follows.</p></div><img class="still" src="/media/phone-photos.jpg" alt="" loading="lazy" width="1280" height="720"></section>
+  <section class="scene last" id="install"><div class="words"><h2>On your TV with two taps.</h2><p>All you need is an Android phone and a TV with Android TV or Google TV, on the same Wi-Fi.</p></div><img class="still" src="/media/install.jpg" alt="The dog appears on the TV, pixel by pixel, while Dog on Loop is installed" loading="lazy" width="1280" height="720"></section>
+</div>
+
+<section class="how">
+  <ol class="steps">
+    <li><h3>Get the phone app</h3><p class="wide-only">Point your phone's camera here.</p><img class="qr wide-only" src="/media/phone-qr.svg" alt="QR code for tv.dogonloop.com/phone" width="168" height="168" loading="lazy"><a class="key" href="/phone/">Download for Android</a></li>
+    <li><h3>Tap “Put it on my TV”</h3><p>The app finds your TV by itself. If the TV isn't open yet, it shows the one switch you need and waits until it's on.</p><a href="/docs/#debugging">Where that switch is</a></li>
+    <li><h3>Tap your TV and say yes</h3><p>The TV asks once if your phone may do this. A minute later the dog moves in, and your phone is already the remote.</p><a href="/docs/#setup">What the TV asks next</a></li>
+  </ol>
+  <h3 class="more">No Android phone? Four other ways</h3>
+  <div class="ways">
+    <details><summary>A Windows laptop</summary><p>Download it, open it, pick your TV. Good if you have an iPhone.</p><p><a class="key quiet" href="/windows/">Download for Windows</a> <a href="/docs/#windows">Step by step</a></p></details>
+    <details><summary>Your AI</summary><p>Paste this into Claude Code, Codex, Gemini CLI, Cursor or any assistant that can run things on your computer. It does the rest and tells you when to press a button on the remote.</p><p class="say-this"><q id="ask">Put Dog on Loop on my Android TV. Read https://tv.dogonloop.com/install.md and follow it.</q><button class="key quiet" id="copy">Copy</button></p><p>ChatGPT, Claude or Gemini in the browser can't reach your TV. Paste the same sentence and they guide you through it. <a href="/docs/#ai">More, and MCP</a></p></details>
+    <details><summary>A USB stick, or only the TV</summary><p>Copy one file to the stick and open it on the TV, or open <b>tv.dogonloop.com/tv</b> in the TV's browser. One limit: the Home button keeps opening your old home screen. <a href="/docs/#only-tv">How it works</a></p></details>
+    <details><summary>By hand, on Mac, Linux or Windows</summary><p>One line with Node.js: <code>npx github:dogonloop/dog-on-loop-tv</code></p><p>Or with Google's adb, order by order. <a href="/docs/#by-hand">All commands</a></p></details>
+  </div>
+</section>
+
+<section class="last-words">
+  <p><b>Go back any time.</b> Your TV's own home screen is only asleep. <a href="/docs/#original">Wake it with the remote</a>.</p>
+  <p><b>No account, no ads.</b> What you watch stays on your TV. <a href="/docs/#privacy">What it talks to</a>.</p>
+  <p><b>Open source.</b> Anyone can read it, change it and share it. <a href="https://github.com/dogonloop/dog-on-loop-tv">Look at the code</a>.</p>
+</section>
+</main>
+
+<footer><div><div><nav><a href="/docs/">Docs</a><a href="https://github.com/dogonloop/dog-on-loop-tv">GitHub</a><a href="https://github.com/dogonloop/dog-on-loop-walls">Wallpapers</a><a href="https://dogonloop.com">dogonloop.com</a></nav></div>
+<div><p>The wallpapers were made by artists, studios and fans, and belong to them. <a href="https://github.com/dogonloop/dog-on-loop-walls#readme">See where each one comes from</a>. Did you make one? Tell us, and your name goes in or the picture comes out.</p><p>The robot film on the TV is “Charge” by <a href="https://studio.blender.org/films/charge/">Blender Studio</a>. The room is furnished with models from <a href="https://polyhaven.com">Poly Haven</a>, and the holiday photos come from <a href="https://unsplash.com">Unsplash</a>.</p><p>Dog on Loop isn't connected to Google, Sony, or any of the apps and series you see here. Their names and logos are theirs.</p></div></div></footer>
+
+<dialog id="cinema" aria-label="The film"><button class="key quiet" id="shut">Close</button><video controls playsinline preload="none" poster="/media/share.jpg"></video></dialog>
+<script src="/stage.js"></script><script src="/site.js"></script>
+</body>
+</html>

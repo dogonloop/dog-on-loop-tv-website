@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs: Dog on Loop TV</title>
+<meta name="description" content="How to install Dog on Loop TV, what every feature does, how to switch back to your original TV, and what to do when something doesn't work.">
+<link rel="canonical" href="https://tv.dogonloop.com/docs/"><meta name="theme-color" content="#000000"><link rel="icon" href="/media/icon.png"><link rel="stylesheet" href="/style.css">
+</head>
+<body class="docs-page">
+<a class="skip" href="#start">Skip to the docs</a>
+<header class="top"><a class="name" href="/"><img src="/media/dog.png" alt="" width="34" height="34">Dog on Loop TV</a><a href="/docs/" aria-current="page">Docs</a><a class="hide" href="https://github.com/dogonloop/dog-on-loop-tv">GitHub</a><a href="/#install">Install</a></header>
+<div class="docs">
+<aside><label for="find" class="skip">Search the docs</label><input class="find" id="find" type="search" placeholder="Search the docs" autocomplete="off"><nav id="toc" aria-label="Contents"></nav></aside>
+<article id="start">
+<h1>Docs</h1>
+<p>How to install it, what every part does, and how to get your old TV back.</p>
+
+<section id="needs" data-group="Install"><h2>What you need</h2>
+<ul><li>A TV, stick or box with <b>Android TV or Google TV, Android 6 or newer</b>. Samsung (Tizen), LG (webOS), Roku and Apple TV run other systems, so it can't be installed there.</li><li>An Android phone, <b>or</b> any computer, <b>or</b> just a USB stick.</li><li>The same home network for both, not the guest Wi-Fi.</li><li>About 400 MB of free space on the TV.</li></ul>
+<table><thead><tr><th>Way</th><th>Good for</th></tr></thead><tbody><tr><td><a href="#install">Phone</a></td><td>Everyone with an Android phone. Two taps, about a minute</td></tr><tr><td><a href="#windows">Windows laptop</a></td><td>If you have an iPhone</td></tr><tr><td><a href="#ai">Your AI</a></td><td>If you use Claude Code, Codex, Gemini CLI, Cursor and so on</td></tr><tr><td><a href="#only-tv">USB stick or TV alone</a></td><td>If you have neither. With one limit</td></tr><tr><td><a href="#by-hand">By hand</a></td><td>Mac, Linux, and people who like commands</td></tr></tbody></table>
+<div class="note"><p>Used every day on a Sony Bravia from 2015, and tested on virtual TVs with Android 6, 8, 9, 11, 12, 14 and 16. If yours behaves differently, <a href="https://github.com/dogonloop/dog-on-loop-tv/issues">tell us which TV it is</a>.</p></div></section>
+
+<section id="debugging" data-group="Install"><h2>The one switch on the TV</h2>
+<p>Android calls it “debugging”. It lets your phone or computer install something on the TV. Every way except the USB stick needs it, and you can turn it off again at the end.</p>
+<ol><li>On the TV, open <b>Settings</b>, then <b>About</b>. On some TVs it's inside <b>Device preferences</b> or <b>System</b>.</li><li>Go down to <b>Build</b> and press <kbd>OK</kbd> seven times. The TV says that you are now a developer.</li><li>Go back, open <b>Developer options</b> and switch on <b>USB debugging</b>. If you see <b>Network debugging</b> or <b>ADB debugging</b>, switch that on too.</li></ol>
+<h3>The question on the TV</h3><p>During the installation the TV asks <b>Allow debugging?</b> Tick <b>Always allow</b>, then choose <b>Allow</b> (on older TVs <b>OK</b>). Careful: pressing down first often lands on “Cancel”.</p></section>
+
+<section id="install" data-group="Install"><h2>With your phone</h2>
+<ol><li>On an Android phone, open <a href="/phone/">tv.dogonloop.com/phone</a> and install the app. Android asks if your browser may install apps. Allow it.</li><li>Open the app and tap <b>Put it on my TV</b>.</li><li>Tap your TV. If it says “Waiting for the switch”, turn on <a href="#debugging">the one switch</a>. The app notices by itself.</li><li>Say yes on the TV when it asks.</li></ol>
+<p>That's it. The TV goes on with the setup, and your phone is already connected as the remote.</p>
+<h3>What it changes on your TV</h3>
+<p>It adds one app and makes it your home screen. For that it switches your old home screen off, but only after the new one has opened and stayed open. Nothing is deleted. If the phone or the Wi-Fi drops out halfway, the TV switches its old home screen on again by itself.</p></section>
+
+<section id="windows" data-group="Install"><h2>With a Windows laptop</h2>
+<ol><li><a href="/windows/">Download the installer for Windows</a>, right-click the file and choose <b>Extract All</b>.</li><li>Open the installer. If Windows warns you about an unknown app, choose <b>More info</b>, then <b>Run anyway</b>. The warning appears because the installer isn't signed with a paid certificate. Its code is public.</li><li>Pick your TV from the list, and say yes on the TV when it asks.</li></ol>
+<p>The first time, the installer downloads a small tool from Google (about 8 MB). If Windows asks whether “adb” may use the network, allow it for private networks.</p></section>
+
+<section id="ai" data-group="Install"><h2>With your AI</h2>
+<p>Assistants that run on your computer can do the whole installation: Claude Code, Codex, Gemini CLI, Cursor, Copilot in VS Code and others. Paste this:</p>
+<div class="note"><p>Put Dog on Loop on my Android TV. Read https://tv.dogonloop.com/install.md and follow it.</p></div>
+<p>It asks you to turn on the switch, finds the TV, and tells you when to press “Allow”. It needs <a href="https://nodejs.org">Node.js</a> on the computer.</p>
+<h3>ChatGPT, Claude or Gemini in the browser</h3><p>They can't reach your TV, because it's in your home and they aren't. Paste the same sentence anyway: they guide you through one of the other ways.</p>
+<h3>As MCP tools</h3><p>For Claude Desktop, Cursor and everything else that speaks MCP, add this server:</p>
+<div class="note"><p><code>{ "mcpServers": { "dog-on-loop-tv": { "command": "npx", "args": ["-y", "github:dogonloop/dog-on-loop-tv", "--mcp"] } } }</code></p></div>
+<p>In Claude Code: <code>claude mcp add dog-on-loop-tv -- npx -y github:dogonloop/dog-on-loop-tv --mcp</code></p>
+<p>Your assistant can then find TVs, install, check and remove. It only accepts addresses inside your home network.</p></section>
+
+<section id="only-tv" data-group="Install"><h2>With a USB stick, or the TV alone</h2>
+<p>You can install it like any app from outside the Play Store. There is one limit: the Home button keeps opening your old home screen, because Android only lets a phone or computer change that. You open Dog on Loop from your list of apps.</p>
+<h3>With a USB stick</h3><ol><li>On any computer, download <a href="/tv/">dog-on-loop-tv.apk</a> and copy it to the stick.</li><li>Put the stick in the TV and open the file with a file manager. If your TV has none, install one from the Play Store.</li><li>The TV asks if this app may install others. Allow it, then choose <b>Install</b>.</li></ol>
+<h3>With the TV's own browser</h3><ol><li>Open <code>tv.dogonloop.com/tv</code> on the TV. The download starts by itself.</li><li>Open the file and choose <b>Install</b>.</li></ol>
+<p>You can use your phone or a computer later at any time. That keeps your settings and makes Dog on Loop your real home screen.</p></section>
+
+<section id="by-hand" data-group="Install"><h2>By hand</h2>
+<p>On Mac, Linux or Windows with <a href="https://nodejs.org">Node.js</a> 18 or newer, one line finds the TV and does everything:</p>
+<p><code>npx github:dogonloop/dog-on-loop-tv</code></p>
+<h3>With Google's adb</h3><p>Download <a href="https://developer.android.com/tools/releases/platform-tools">Google's platform tools</a> and <a href="/tv/">dog-on-loop-tv.apk</a>, then type these one after the other, with your TV's address:</p>
+<ol><li><code>adb connect 192.168.1.20:5555</code></li><li><code>adb install -r dog-on-loop-tv.apk</code></li><li><code>adb shell cmd notification allow_listener com.dogonloop.playerone/com.dogonloop.playerone.MusicListener</code><br>So it knows which song is playing.</li><li><code>adb shell pm grant com.dogonloop.playerone android.permission.WRITE_SECURE_SETTINGS</code><br>So you can switch back with the remote.</li><li><code>adb shell am start -n com.dogonloop.playerone/.HomeActivity</code><br>Look at the TV. Only go on if it opened.</li><li><code>adb shell cmd package set-home-activity com.dogonloop.playerone/.HomeActivity</code></li><li><code>adb shell pm disable-user --user 0 com.google.android.apps.tv.launcherx</code><br>On older TVs: <code>com.google.android.tvlauncher</code>. To undo it, use <code>pm enable</code> with the same name.</li></ol></section>
+
+<section id="setup" data-group="Install"><h2>What the setup asks</h2>
+<video class="shot" src="/media/setup.mp4" poster="/media/setup.jpg" muted playsinline controls preload="none"></video>
+<p>First the wallpapers arrive while the dog draws itself. After 25 seconds you can go on, and the rest comes by itself. Then five short questions:</p>
+<ul><li><b>Your name</b> for the home screen and the opening.</li><li><b>Your city</b> for the weather, the air and the sky.</li><li><b>Your apps</b>. The first one you pick comes first. A grey one isn't installed yet and opens in the Play Store.</li><li><b>Your GitHub name</b>, if you write code. Everyone else skips it.</li><li><b>Your phone</b>. Scan the code to get the phone app.</li></ul></section>
+
+<section id="change" data-group="Install"><h2>Change your name, city or apps</h2>
+<p>Open the <a href="#quick">quick panel</a> and press <kbd>Up</kbd> a few times: the last rows are <b>My name</b>, <b>My city</b>, <b>My GitHub</b> and <b>My apps</b>. Each one opens a single question with a Save button. The same is in your profile under <b>Change my details</b>.</p></section>
+
+<section id="features" data-group="On the TV"><h2>The home screen</h2>
+<video class="shot" src="/media/home.mp4" poster="/media/home.jpg" muted playsinline controls preload="none"></video>
+<p>Top left are the time and your next appointments, if you share them from your phone. Top middle is a small bar with the weather and air quality. It changes when music plays or a timer runs, and pressing <kbd>OK</kbd> on it opens controls. Top right are your phone, the HDMI inputs, the quick panel and your profile. Below is the row with your apps, and under it Search, Apps, Discover, Wallpapers, Music and Focus.</p>
+<h3>Your apps</h3><p>Hold <kbd>OK</kbd> on an app to move it, take it out of the row, or see more options. <b>Apps</b> shows everything installed, sorted into groups.</p>
+<h3>The opening</h3><p>When the TV wakes up, sparks form your name and then everything flies into place. To see it again, choose <b>Play the opening</b> in the quick panel.</p>
+<h3>The dog</h3><p>It lives at the bottom right, wears headphones when music plays and falls asleep at night. You can switch it off, but it will know.</p></section>
+
+<section id="remote" data-group="On the TV"><h2>Buttons on your remote</h2>
+<table><thead><tr><th>Button</th><th>What it does on the home screen</th></tr></thead><tbody>
+<tr><td>Red</td><td>Music and lyrics</td></tr><tr><td>Green</td><td>Search</td></tr><tr><td>Yellow</td><td>Next wallpaper</td></tr><tr><td>Blue</td><td>Quick panel</td></tr><tr><td>1 to 9</td><td>Opens the first to ninth app in your row</td></tr><tr><td>Play, pause, next</td><td>Controls the music that's playing, in any app</td></tr><tr><td>Hold OK</td><td>More options for an app, a photo or an HDMI input</td></tr><tr><td>Up up down down left right left right</td><td>Try it</td></tr></tbody></table></section>
+
+<section id="wallpapers" data-group="On the TV"><h2>Live wallpapers</h2>
+<video class="shot" src="/media/walls.mp4" poster="/media/walls.jpg" muted playsinline controls preload="none"></video>
+<p>109 wallpapers from anime, games, films and calm places. The figures stand in front of the clock, windows twinkle, fires flicker and leaves fall. At night the sky gets darker, and when it rains in your city, it can rain on the TV.</p>
+<ul><li><b>Choose which ones you see</b>: everything, anime, games, calm, Harry Potter, Marvel or your own photos.</li><li><b>How often they change</b>: from every 20 seconds to never.</li><li><b>Depth</b>: off, gentle or strong.</li><li><b>Highlight</b>: the frame around the chosen app can match the picture, such as webs for Spider-Man or lightning for Gojo.</li><li><b>Home screen</b>: Classic, or Poster with a huge clock behind the figure.</li><li><b>Your own photos</b>: send them from the phone app. They stay on your TV.</li></ul>
+<p>New wallpapers arrive by themselves when we add some.</p></section>
+
+<section id="discover" data-group="On the TV"><h2>Discover</h2>
+<video class="shot" src="/media/discover.mp4" poster="/media/discover.jpg" muted playsinline controls preload="none"></video>
+<p>What's popular in films, series and anime. Open one to read what it's about and to see which of your apps has it.</p>
+<ul><li><b>Pick for me</b> chooses something good that one of your apps really has.</li><li><b>Continue watching</b> goes on where you stopped with videos from your phone. Hold <kbd>OK</kbd> to remove one.</li><li><b>New episodes</b>: put a show on your list with the phone app, and the TV tells you once when a new one is out.</li><li><b>Free PC games this week</b> shows what you can claim on your computer.</li></ul></section>
+
+<section id="free" data-group="On the TV"><h2>Free episodes</h2>
+<img class="shot" src="/media/free.jpg" alt="A list of free episodes with pictures" loading="lazy">
+<p>Some anime publishers put full episodes on their own YouTube channels. When a show has them in your country, its page gets a button with the number of free episodes. They play in the YouTube app, one after the other.</p></section>
+
+<section id="search" data-group="On the TV"><h2>Search</h2><video class="shot" src="/media/search.mp4" poster="/media/search.jpg" muted playsinline controls preload="none"></video><p>One search for apps, films, series, anime and wallpapers. Type with the remote, a keyboard or your phone. With the phone app you can also say it.</p></section>
+
+<section id="music" data-group="On the TV"><h2>Music, lyrics and karaoke</h2>
+<video class="shot" src="/media/karaoke.mp4" poster="/media/karaoke.jpg" muted playsinline controls preload="none"></video>
+<p>Play a song in Spotify, YouTube Music or any other player. The home screen takes on the colours of the cover and shows the line that's being sung. Open <b>Music</b> for the full screen with all lyrics.</p>
+<ul><li><b>Album colours</b>, <b>Lyrics</b> and <b>Move to the beat</b> each have a switch in the quick panel.</li><li>Not every song has timed lyrics. Then you see the cover and the progress.</li></ul></section>
+
+<section id="focus" data-group="On the TV"><h2>Focus</h2><video class="shot" src="/media/focus.mp4" poster="/media/focus.jpg" muted playsinline controls preload="none"></video><p>A calm scene with a timer for 15, 25 or 50 minutes, or as long as you like. Choose rain, waves, a fireplace, a lofi beat, your own music or silence. A breathing guide can be switched on.</p></section>
+
+<section id="quick" data-group="On the TV"><h2>The quick panel</h2>
+<video class="shot" src="/media/quick.mp4" poster="/media/quick.jpg" muted playsinline controls preload="none"></video>
+<p>Press the blue button, or choose the sliders at the top right. Press <kbd>Up</kbd> on the first row to jump to the last one.</p>
+<table><thead><tr><th>Row</th><th>What it does</th></tr></thead><tbody>
+<tr><td>Volume</td><td>Left and right</td></tr><tr><td>HDMI and inputs</td><td>Switch to a console or box. Hold OK on one to give it a name</td></tr><tr><td>Movie night</td><td>Dark and quiet: only films and series</td></tr><tr><td>Night look</td><td>Warmer and darker colours for late evenings</td></tr><tr><td>Timer</td><td>Rings over any app</td></tr><tr><td>Black screen</td><td>Picture off, sound on. Any button brings it back</td></tr><tr><td>Open apps</td><td>Close what's running. Hold OK if an app is stuck</td></tr><tr><td>Guest Wi-Fi</td><td>A code your visitors scan to get online</td></tr><tr><td>Rest screen after</td><td>A calm clock after a while. It's off unless you want it</td></tr><tr><td>Picture, sound and TV settings</td><td>Opens your TV's own pages</td></tr><tr><td>Updates</td><td>Looks for a new version now</td></tr><tr><td>Original TV</td><td><a href="#original">Switch over or remove Dog on Loop</a></td></tr></tbody></table>
+<p>The TV's own screensaver is switched off while Dog on Loop is your home screen. It comes back when you leave.</p></section>
+
+<section id="me" data-group="On the TV"><h2>Your profile and your year</h2><video class="shot" src="/media/year.mp4" poster="/media/year.jpg" muted playsinline controls preload="none"></video><p>The round picture at the top right. It shows how you use the TV, twelve trophies to find, and <b>My year</b>: what you watched and heard, told as a small show. Under <b>Watched and heard</b> you can remove single things or everything. If you added a GitHub name, your public contributions become a level.</p></section>
+
+<section id="phone" data-group="With your phone"><h2>Get the phone app</h2>
+<p>For Android phones with Android 7 or newer. On the TV, choose the phone at the top right and scan the code with your camera. The phone gets the app straight from your TV and connects by itself. Both need the same Wi-Fi.</p>
+<p>There is no app for iPhones yet.</p></section>
+
+<section id="phone-remote" data-group="With your phone"><h2>Remote and keyboard</h2><video class="shot" src="/media/phone-remote.mp4" poster="/media/phone-remote.jpg" muted playsinline controls preload="none"></video><p>A touchpad with buttons for volume, home, back and on. Type on the TV with your phone's keyboard, or tap the microphone and say “open Netflix” or “find Interstellar”. On Sony TVs it can press every button in every app, after you type a PIN once.</p></section>
+
+<section id="phone-browser" data-group="With your phone"><h2>Browser that sends videos to the TV</h2><video class="shot" src="/media/phone-play.mp4" poster="/media/phone-play.jpg" muted playsinline controls preload="none"></video>
+<p>Open a page with a video and press <b>Play on TV</b>. The video plays on the TV without the page around it.</p>
+<ul><li>Ads and pop-ups are blocked. The shield shows how many.</li><li>It remembers where you stopped, for each show.</li><li><b>Subtitles</b> are found automatically, or you choose a file. You can move their timing.</li><li>Take the film with you: go on watching on the phone from the same second, and send it back later.</li><li>Netflix, Prime Video and similar services are protected. They only play in their own apps, so the button opens those instead.</li></ul>
+<p>Please only play what you're allowed to watch.</p></section>
+
+<section id="phone-photos" data-group="With your phone"><h2>Photos and your phone's screen</h2><video class="shot" src="/media/phone-photos.mp4" poster="/media/phone-photos.jpg" muted playsinline controls preload="none"></video><p><b>Photos</b> shows the picture you're looking at on the TV, and follows when you swipe or zoom. Videos work too. <b>Phone screen</b> shows everything on your phone, live and with sound. Protected apps stay black, because Android doesn't allow more.</p></section>
+
+<section id="phone-listen" data-group="With your phone"><h2>Listen with headphones</h2><video class="shot" src="/media/phone-listen.mp4" poster="/media/phone-listen.jpg" muted playsinline controls preload="none"></video><p>Press <b>Listen here</b>, and the TV's sound comes out of your phone and its headphones. The TV goes quiet, and nobody wakes up. Some apps don't allow their sound to be passed on.</p></section>
+
+<section id="phone-more" data-group="With your phone"><h2>More on the phone</h2>
+<ul><li><b>Watch</b>: films and series with trailers, your list, and one tap to open them on the TV.</li><li><b>Write on TV</b>: your words fill the whole screen.</li><li><b>Paste a link</b>: opens it in the right app on the TV.</li><li><b>Screenshot</b>: a picture of what's on the TV, on your phone.</li><li><b>Messages</b>: one small line on the TV, from the apps you choose. Never during a video.</li><li><b>Calendar</b>: your next days on the home screen.</li><li><b>Wallpapers</b>: change them, or put your own photos on the TV.</li></ul></section>
+
+<section id="original" data-group="Your original TV"><h2>Switch to your original TV and back</h2>
+<ol><li>Open the quick panel, press <kbd>Up</kbd> once and choose <b>Original TV</b>.</li><li>Choose <b>Switch over</b>. Your TV's own home screen comes back.</li><li>To return, open <b>Dog on Loop TV</b> in your TV's list of apps and choose <b>Yes, make it my home</b>. Everything is as you left it.</li></ol>
+<p>The first time, your TV asks <b>Allow debugging?</b> Tick <b>Always allow</b>, then choose <b>Allow</b>. That question comes from Dog on Loop itself, on your own TV.</p>
+<h3>If your TV doesn't allow it</h3><p>Switching needs debugging to be on. On some newer TVs an app can't switch by itself even then. Dog on Loop tells you before you switch, and opens the page where you turn the old home screen on. To come back, run the installer once more. Your settings stay.</p></section>
+
+<section id="remove" data-group="Your original TV"><h2>Remove it completely</h2><p>Choose <b>Original TV</b>, then <b>Remove Dog on Loop</b>. Your old home screen and screensaver come back, and the app is deleted with all its settings. You can also do it from the computer with <b>Undo</b> in the installer's folder.</p></section>
+
+<section id="updates" data-group="Your original TV"><h2>Updates</h2><p>When there's a new version, your TV shows <b>Update available</b> and what's new. Press <b>Update now</b>. It downloads the new version, checks that it's complete and starts again. Your settings stay. The first time, the TV asks if Dog on Loop may install apps. The phone app gets its update from your TV.</p><p>A big update from your TV's maker can bring the old home screen back. Run the installer again.</p></section>
+
+<section id="help" data-group="Help"><h2>When something doesn't work</h2>
+<h3>My phone or computer can't find the TV</h3><p>Check that both are on the same network, and not on the guest Wi-Fi. A VPN can also be in the way. You can type the TV's address yourself: it's on the TV under Settings, Network, your Wi-Fi.</p>
+<h3>My TV only has “Wireless debugging” and shows a pairing code</h3><p>Some newer sticks do that. Use the Windows installer for now and choose “My TV shows a code”.</p>
+<h3>The TV never asks “Allow debugging?”</h3><p>Turn debugging off and on again on the TV, then start the installer again.</p>
+<h3>Not enough space</h3><p>Remove an app you don't use. The wallpapers need the most room.</p>
+<h3>The Home button opens the old home screen</h3><p>Open Dog on Loop from the list of apps. If it asks to be your home screen, choose yes. If not, run the installer again.</p>
+<h3>No lyrics, or the TV doesn't notice my music</h3><p>In the TV's settings, look for <b>Notification access</b> and switch Dog on Loop on. The installer normally does that for you.</p>
+<h3>The phone doesn't find the TV</h3><p>The TV must be on, and both on the same Wi-Fi. Then type the numbers shown on the TV's phone page, like 192.168.1.20.</p>
+<h3>Netflix or another app shows an error</h3><p>Check the date and time in the TV's settings first. A wrong clock breaks many apps. Dog on Loop only opens your apps and doesn't change them.</p>
+<p>Something else? <a href="https://github.com/dogonloop/dog-on-loop-tv/issues">Write to us on GitHub</a> with the name of your TV.</p></section>
+
+<section id="privacy" data-group="Help"><h2>Privacy: what it talks to</h2>
+<p>No account, no ads, and no statistics sent to us. Your name, your city, your photos and what you watched stay on your TV and your phone. To do its job, the TV asks these services directly, and they see your internet address like any website does:</p>
+<table><thead><tr><th>Service</th><th>What for, and what it gets</th></tr></thead><tbody>
+<tr><td>Open-Meteo</td><td>Weather, air and city search. Gets the place you chose</td></tr><tr><td>LRCLIB</td><td>Lyrics. Gets the song, artist and length</td></tr><tr><td>Cinemeta, WatchHub, AniList</td><td>Films, series and anime. Get what you search or open</td></tr><tr><td>OpenSubtitles (through Stremio)</td><td>Subtitles. Gets the film or episode</td></tr><tr><td>YouTube</td><td>Free episodes and trailers. Gets the name of the show</td></tr><tr><td>GamerPower</td><td>Free PC games. Gets nothing about you</td></tr><tr><td>GitHub</td><td>Updates, new wallpapers, and your level if you added a name</td></tr></tbody></table>
+<h3>What the TV app may do, and why</h3>
+<ul><li><b>See notifications</b>: only to know which song is playing.</li><li><b>Record audio</b>: Android's name for reading the TV's own sound, for the beat and for headphones. It doesn't use a microphone.</li><li><b>Install apps</b>: for its own updates and the phone app.</li><li><b>Change settings</b>: for the screensaver and for switching home screens.</li></ul>
+<p>Phones have to be on your Wi-Fi and use the code from your TV. Someone who isn't at home can't reach it.</p></section>
+
+<section id="open" data-group="Help"><h2>Open source and credits</h2>
+<p>The code is on <a href="https://github.com/dogonloop/dog-on-loop-tv">GitHub</a> under the GPL 3.0: use it, change it, share it, and keep it open. It's plain Java and builds with one Python script.</p>
+<p>The wallpapers aren't part of that licence. They belong to the people who made them, and <a href="https://github.com/dogonloop/dog-on-loop-walls#readme">each one is listed with its source</a>. If one is yours, tell us: we add your name or take it out.</p>
+<p>Also inside: the Outfit typeface (Open Font License), sounds from Moodist, video playback with AndroidX Media3, and public ad-block lists. The film shows “Charge” by Blender Studio and models from Poly Haven.</p></section>
+<p class="none" id="none" hidden>Nothing found. Try a shorter word, or <a href="https://github.com/dogonloop/dog-on-loop-tv/issues">ask on GitHub</a>.</p>
+</article></div>
+<script>
+const toc = document.getElementById('toc'), parts = [...document.querySelectorAll('.docs section')]; let g = '', links = new Map()
+for (const p of parts) { if (p.dataset.group !== g) { g = p.dataset.group; const b = document.createElement('b'); b.textContent = g; b.dataset.g = g; toc.append(b) } const a = document.createElement('a'); a.href = '#' + p.id; a.textContent = p.querySelector('h2').textContent; toc.append(a); links.set(p, a) }
+const here = new IntersectionObserver(l => { for (const e of l) if (e.isIntersecting) { for (const a of links.values()) a.removeAttribute('aria-current'); links.get(e.target).setAttribute('aria-current', 'true') } }, { rootMargin: '-15% 0px -75% 0px' }); parts.forEach(p => here.observe(p))
+const find = document.getElementById('find'); find.oninput = () => { const w = find.value.toLowerCase().split(/\s+/).filter(Boolean); let n = 0; for (const p of parts) { const on = w.every(x => p.textContent.toLowerCase().includes(x)); p.hidden = !on; links.get(p).hidden = !on; n += on } for (const b of toc.querySelectorAll('b')) b.hidden = !parts.some(p => p.dataset.group === b.dataset.g && !p.hidden); document.getElementById('none').hidden = n > 0 }
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && find.value) { find.value = ''; find.oninput() } })
+</script>
+</body>
+</html>
