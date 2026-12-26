@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Docs: Dog on Loop TV</title>
-<meta name="description" content="How to install Dog on Loop TV, what every feature does, how to switch back to your original TV, and what to do when something doesn't work.">
-<link rel="canonical" href="https://tv.dogonloop.com/docs/"><meta name="theme-color" content="#000000"><link rel="icon" href="/media/icon.png"><link rel="stylesheet" href="/style.css">
+<title>Docs: install and use the Dog on Loop TV launcher</title>
+<meta name="description" content="How to install the Dog on Loop launcher on Android TV or Google TV, what every feature does, how to switch back to your original TV, and help when something doesn&#39;t work.">
+<link rel="canonical" href="https://tv.dogonloop.com/docs/"><meta property="og:title" content="Docs: install and use the Dog on Loop TV launcher"><meta property="og:description" content="How to install the Dog on Loop launcher on Android TV or Google TV, what every feature does, how to switch back to your original TV, and help when something doesn't work."><meta property="og:image" content="https://tv.dogonloop.com/media/share.jpg"><meta property="og:url" content="https://tv.dogonloop.com/docs/"><meta property="og:type" content="article"><meta property="og:site_name" content="Dog on Loop TV"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000"><link rel="icon" href="/media/icon.png"><link rel="stylesheet" href="/style.css">
 </head>
 <body class="docs-page">
 <a class="skip" href="#start">Skip to the docs</a>
@@ -13,13 +13,13 @@
 <div class="docs">
 <aside><label for="find" class="skip">Search the docs</label><input class="find" id="find" type="search" placeholder="Search the docs" autocomplete="off"><nav id="toc" aria-label="Contents"></nav></aside>
 <article id="start">
-<h1>Docs</h1>
+<h1>Dog on Loop TV docs</h1>
 <p>How to install it, what every part does, and how to get your old TV back.</p>
 
 <section id="needs" data-group="Install"><h2>What you need</h2>
 <ul><li>A TV, stick or box with <b>Android TV or Google TV, Android 6 or newer</b>. Samsung (Tizen), LG (webOS), Roku and Apple TV run other systems, so it can't be installed there.</li><li>An Android phone, <b>or</b> any computer, <b>or</b> just a USB stick.</li><li>The same home network for both, not the guest Wi-Fi.</li><li>About 400 MB of free space on the TV.</li></ul>
 <table><thead><tr><th>Way</th><th>Good for</th></tr></thead><tbody><tr><td><a href="#install">Phone</a></td><td>Everyone with an Android phone. Two taps, about a minute</td></tr><tr><td><a href="#windows">Windows laptop</a></td><td>If you have an iPhone</td></tr><tr><td><a href="#ai">Your AI</a></td><td>If you use Claude Code, Codex, Gemini CLI, Cursor and so on</td></tr><tr><td><a href="#only-tv">USB stick or TV alone</a></td><td>If you have neither. With one limit</td></tr><tr><td><a href="#by-hand">By hand</a></td><td>Mac, Linux, and people who like commands</td></tr></tbody></table>
-<div class="note"><p>Used every day on a Sony Bravia from 2015, and tested on virtual TVs with Android 6, 8, 9, 11, 12, 14 and 16. If yours behaves differently, <a href="https://github.com/dogonloop/dog-on-loop-tv/issues">tell us which TV it is</a>.</p></div></section>
+<div class="note"><p>Used every day on an older Sony Bravia with Android 8, and tested on virtual TVs with Android 6, 8, 9, 11, 12, 14 and 16. If yours behaves differently, <a href="https://github.com/dogonloop/dog-on-loop-tv/issues">tell us which TV it is</a>.</p></div></section>
 
 <section id="debugging" data-group="Install"><h2>The one switch on the TV</h2>
 <p>Android calls it “debugging”. It lets your phone or computer install something on the TV. Every way except the USB stick needs it, and you can turn it off again at the end.</p>
@@ -27,13 +27,13 @@
 <h3>The question on the TV</h3><p>During the installation the TV asks <b>Allow debugging?</b> Tick <b>Always allow</b>, then choose <b>Allow</b> (on older TVs <b>OK</b>). Careful: pressing down first often lands on “Cancel”.</p></section>
 
 <section id="install" data-group="Install"><h2>With your phone</h2>
-<ol><li>On an Android phone, open <a href="/phone/">tv.dogonloop.com/phone</a> and install the app. Android asks if your browser may install apps. Allow it.</li><li>Open the app and tap <b>Put it on my TV</b>.</li><li>Tap your TV. If it says “Waiting for the switch”, turn on <a href="#debugging">the one switch</a>. The app notices by itself.</li><li>Say yes on the TV when it asks.</li></ol>
+<ol><li>On an Android phone, open <a href="https://github.com/dogonloop/dog-on-loop-tv/releases/latest/download/dog-on-loop-phone.apk">tv.dogonloop.com/phone</a> and install the app. Android asks if your browser may install apps. Allow it.</li><li>Open the app and tap <b>Put it on my TV</b>.</li><li>Tap your TV. If it says “Waiting for the switch”, turn on <a href="#debugging">the one switch</a>. The app notices by itself.</li><li>Say yes on the TV when it asks.</li></ol>
 <p>That's it. The TV goes on with the setup, and your phone is already connected as the remote.</p>
 <h3>What it changes on your TV</h3>
 <p>It adds one app and makes it your home screen. For that it switches your old home screen off, but only after the new one has opened and stayed open. Nothing is deleted. If the phone or the Wi-Fi drops out halfway, the TV switches its old home screen on again by itself.</p></section>
 
 <section id="windows" data-group="Install"><h2>With a Windows laptop</h2>
-<ol><li><a href="/windows/">Download the installer for Windows</a>, right-click the file and choose <b>Extract All</b>.</li><li>Open the installer. If Windows warns you about an unknown app, choose <b>More info</b>, then <b>Run anyway</b>. The warning appears because the installer isn't signed with a paid certificate. Its code is public.</li><li>Pick your TV from the list, and say yes on the TV when it asks.</li></ol>
+<ol><li><a href="https://github.com/dogonloop/dog-on-loop-tv/releases/latest/download/dog-on-loop-tv-windows.zip">Download the installer for Windows</a>, right-click the file and choose <b>Extract All</b>.</li><li>Open the installer. If Windows warns you about an unknown app, choose <b>More info</b>, then <b>Run anyway</b>. The warning appears because the installer isn't signed with a paid certificate. Its code is public.</li><li>Pick your TV from the list, and say yes on the TV when it asks.</li></ol>
 <p>The first time, the installer downloads a small tool from Google (about 8 MB). If Windows asks whether “adb” may use the network, allow it for private networks.</p></section>
 
 <section id="ai" data-group="Install"><h2>With your AI</h2>
@@ -48,14 +48,14 @@
 
 <section id="only-tv" data-group="Install"><h2>With a USB stick, or the TV alone</h2>
 <p>You can install it like any app from outside the Play Store. There is one limit: the Home button keeps opening your old home screen, because Android only lets a phone or computer change that. You open Dog on Loop from your list of apps.</p>
-<h3>With a USB stick</h3><ol><li>On any computer, download <a href="/tv/">dog-on-loop-tv.apk</a> and copy it to the stick.</li><li>Put the stick in the TV and open the file with a file manager. If your TV has none, install one from the Play Store.</li><li>The TV asks if this app may install others. Allow it, then choose <b>Install</b>.</li></ol>
+<h3>With a USB stick</h3><ol><li>On any computer, download <a href="https://github.com/dogonloop/dog-on-loop-tv/releases/latest/download/dog-on-loop-tv.apk">dog-on-loop-tv.apk</a> and copy it to the stick.</li><li>Put the stick in the TV and open the file with a file manager. If your TV has none, install one from the Play Store.</li><li>The TV asks if this app may install others. Allow it, then choose <b>Install</b>.</li></ol>
 <h3>With the TV's own browser</h3><ol><li>Open <code>tv.dogonloop.com/tv</code> on the TV. The download starts by itself.</li><li>Open the file and choose <b>Install</b>.</li></ol>
 <p>You can use your phone or a computer later at any time. That keeps your settings and makes Dog on Loop your real home screen.</p></section>
 
 <section id="by-hand" data-group="Install"><h2>By hand</h2>
 <p>On Mac, Linux or Windows with <a href="https://nodejs.org">Node.js</a> 18 or newer, one line finds the TV and does everything:</p>
 <p><code>npx github:dogonloop/dog-on-loop-tv</code></p>
-<h3>With Google's adb</h3><p>Download <a href="https://developer.android.com/tools/releases/platform-tools">Google's platform tools</a> and <a href="/tv/">dog-on-loop-tv.apk</a>, then type these one after the other, with your TV's address:</p>
+<h3>With Google's adb</h3><p>Download <a href="https://developer.android.com/tools/releases/platform-tools">Google's platform tools</a> and <a href="https://github.com/dogonloop/dog-on-loop-tv/releases/latest/download/dog-on-loop-tv.apk">dog-on-loop-tv.apk</a>, then type these one after the other, with your TV's address:</p>
 <ol><li><code>adb connect 192.168.1.20:5555</code></li><li><code>adb install -r dog-on-loop-tv.apk</code></li><li><code>adb shell cmd notification allow_listener com.dogonloop.playerone/com.dogonloop.playerone.MusicListener</code><br>So it knows which song is playing.</li><li><code>adb shell pm grant com.dogonloop.playerone android.permission.WRITE_SECURE_SETTINGS</code><br>So you can switch back with the remote.</li><li><code>adb shell am start -n com.dogonloop.playerone/.HomeActivity</code><br>Look at the TV. Only go on if it opened.</li><li><code>adb shell cmd package set-home-activity com.dogonloop.playerone/.HomeActivity</code></li><li><code>adb shell pm disable-user --user 0 com.google.android.apps.tv.launcherx</code><br>On older TVs: <code>com.google.android.tvlauncher</code>. To undo it, use <code>pm enable</code> with the same name.</li></ol></section>
 
 <section id="setup" data-group="Install"><h2>What the setup asks</h2>
@@ -89,7 +89,7 @@
 <ul><li><b>Pick for me</b> chooses something good that one of your apps really has.</li><li><b>Continue watching</b> goes on where you stopped with videos from your phone. Hold <kbd>OK</kbd> to remove one.</li><li><b>New episodes</b>: put a show on your list with the phone app, and the TV tells you once when a new one is out.</li><li><b>Free PC games this week</b> shows what you can claim on your computer.</li></ul></section>
 
 <section id="free" data-group="On the TV"><h2>Free episodes</h2>
-<img class="shot" src="/media/free.jpg" alt="A list of free episodes with pictures" loading="lazy">
+<img class="shot" src="/media/free.jpg" srcset="/media/small/free.jpg 640w, /media/free.jpg 1280w" sizes="(max-width: 900px) 92vw, 760px" width="1280" height="720" alt="A list of free episodes with pictures" loading="lazy">
 <p>Some anime publishers put full episodes on their own YouTube channels. When a show has them in your country, its page gets a button with the number of free episodes. They play in the YouTube app, one after the other.</p></section>
 
 <section id="search" data-group="On the TV"><h2>Search</h2><video class="shot" src="/media/search.mp4" poster="/media/search.jpg" muted playsinline controls preload="none"></video><p>One search for apps, films, series, anime and wallpapers. Type with the remote, a keyboard or your phone. With the phone app you can also say it.</p></section>

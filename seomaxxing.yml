@@ -1,0 +1,36 @@
+# What tv.dogonloop.com is made of, for SEOmaxxing (node seo-tool/dist/cli.js verify)
+origin: https://tv.dogonloop.com
+buildDir: dist
+publicDir: .
+pages:
+  - path: /
+    file: index.html
+    title: "Dog on Loop TV: free Android TV launcher with live wallpapers"
+    description: "A free, open source launcher for Android TV and Google TV. 109 live wallpapers, lyrics, what to watch tonight, and your phone as the remote. No ads, no account."
+    lang: en
+    facts: ["A free launcher for Android TV and Google TV", "109 wallpapers", "Your phone is the remote."]
+    task: '.how .steps a.key'
+    schema:
+      "@context": https://schema.org
+      "@type": SoftwareApplication
+      name: Dog on Loop TV
+      description: "A free, open source launcher for Android TV and Google TV. 109 live wallpapers, lyrics, what to watch tonight, and your phone as the remote. No ads, no account."
+      url: https://tv.dogonloop.com/
+      image: https://tv.dogonloop.com/media/share.jpg
+      applicationCategory: UtilitiesApplication
+      operatingSystem: Android TV 6 or newer, Google TV
+      isAccessibleForFree: true
+      offers: { "@type": Offer, price: "0", priceCurrency: USD }
+      downloadUrl: https://github.com/dogonloop/dog-on-loop-tv/releases/latest
+      license: https://www.gnu.org/licenses/gpl-3.0.html
+      sameAs: ["https://github.com/dogonloop/dog-on-loop-tv"]
+  - path: /docs/
+    file: docs/index.html
+    title: "Docs: install and use the Dog on Loop TV launcher"
+    description: "How to install the Dog on Loop launcher on Android TV or Google TV, what every feature does, how to switch back to your original TV, and help when something doesn't work."
+    lang: en
+    facts: ["Android TV or Google TV, Android 6 or newer", "Switch to your original TV and back"]
+    task: '#install ol a[href$="dog-on-loop-phone.apk"]'
+excludedHTML: { 404.html: "Error page, served with HTTP 404 and noindex" }
+search: [Googlebot, Bingbot, OAI-SearchBot, Claude-SearchBot, PerplexityBot]
+budgets: { lcpMs: 2500, cls: 0.1, tbtMs: 200 }

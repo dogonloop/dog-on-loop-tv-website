@@ -7,6 +7,17 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "dog-on-loop-tv.vercel.app"
+        }
+      ],
+      "destination": "https://tv.dogonloop.com/:path*",
+      "permanent": true
+    },
+    {
       "source": "/phone/",
       "destination": "https://github.com/dogonloop/dog-on-loop-tv/releases/latest/download/dog-on-loop-phone.apk",
       "permanent": false
