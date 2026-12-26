@@ -1,7 +1,8 @@
 # tv.dogonloop.com
 
-The website of [Dog on Loop TV](https://github.com/dogonloop/dog-on-loop-tv). Plain HTML, CSS and JavaScript, nothing to build. Open `index.html` through any small web server.
+The website of [Dog on Loop TV](https://github.com/dogonloop/dog-on-loop-tv). Plain HTML, CSS and JavaScript without dependencies. Open `index.html` through any small web server.
 
+- `build.mjs` puts styles and scripts into the pages before they go online (`node build.mjs`, result in `dist/`).
 - `stage.js` holds the one TV that stays while you scroll. The table at its top says where it is in each scene.
 - `docs/` is the documentation.
 - `install.md` and `llms.txt` are for AI assistants.

@@ -53,4 +53,4 @@ dialog { border: 0; padding: 0; background: #000; width: min(1280px, 94vw); max-
 @media (max-width: 900px) and (max-aspect-ratio: 5 / 4) {
   .js .scene .words, .js #boring .words, .js #remote .words, .js #photos .words, .js #send .words, .js #better .words, .js #install .words { width: auto; margin: 0; text-align: left; top: 56vh; top: 56svh; transform: none } .js #boring .words { top: 62vh; top: 62svh } .js #remote .words, .js #photos .words, .js #send .words { top: 66vh; top: 66svh } .js #better .words p, .js #install .words p { margin-inline: 0 } .js .scene h1, .js .scene h2 { font-size: clamp(32px, 9.4vw, 52px) } .js #boring h1 { font-size: clamp(44px, 13vw, 72px) } .js .scene { height: 160vh; height: 160svh } .room { -webkit-mask: linear-gradient(#000 78%, transparent); mask: linear-gradient(#000 78%, transparent) }
 }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation: none !important } }
+@media (prefers-reduced-motion: reduce) { html:not(.motion) *, html:not(.motion) *::before, html:not(.motion) *::after { transition-duration: .01ms !important; animation: none !important } }

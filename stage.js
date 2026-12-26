@@ -1,7 +1,9 @@
 // One TV that stays for the whole story. The scroll position decides where it is; nothing here grabs the wheel.
 (() => {
   const $ = s => document.querySelector(s), story = $('#story'); if (!story) return
-  const calm = matchMedia('(prefers-reduced-motion: reduce)'), root = document.documentElement; if (calm.matches) { root.classList.remove('js'); return }
+  const calm = matchMedia('(prefers-reduced-motion: reduce)'), root = document.documentElement; let wanted = false; try { wanted = localStorage.motion === 'on' } catch { /* then not */ }
+  if (calm.matches && !wanted) { root.classList.remove('js'); const n = $('#still-note'); n.hidden = false; n.querySelector('button').onclick = () => { try { localStorage.motion = 'on' } catch { /* only this time then */ } location.reload() }; return } // the device asks for less motion
+  if (calm.matches) root.classList.add('motion')
   const stage = $('#stage'), tv = $('#tv'), phone = $('#phone'), room = $('#room'), lit = $('#lit'), glow = $('#glow'), cv = $('#opening'), ink = cv.getContext('2d'), top = $('.top'), scenes = [...document.querySelectorAll('.scene')], N = 96, SPOT = { x: .6381, y: .46223, w: .37178 } // the TV's place in the room picture
   const clamp = v => Math.max(0, Math.min(1, v)), ease = k => k * k * k * (k * (k * 6 - 15) + 10), mix = (a, b, k) => a + (b - a) * k
 
@@ -32,22 +34,31 @@
   const F = ['x', 'y', 'w', 'turn', 'room', 'px', 'py', 'ph', 'pturn']
   function where(y) { let i = 0; while (i < keys.length - 2 && y >= keys[i + 1][0]) i++; const [a, p] = keys[i], [b, q] = keys[i + 1], k = b > a ? ease(clamp((y - a) / (b - a))) : 1; for (const f of F) pose[f] = mix(p[f], q[f], k) }
 
+  for (const m of room.querySelectorAll('img')) { let k = 0; const t = setInterval(() => { if (m.complete && m.naturalWidth || ++k > 4) return clearInterval(t); m.removeAttribute('srcset'); m.src = m.src.replace(/\?.*/, '') + '?' + k }, 5000) } // a tiny preview is in the page already; the sharp one is asked for again if it gets stuck
+
   // ---- the opening: one picture for every bit of scrolling, forwards and backwards
   const pics = [], bright = []; let shown = -1
   function draw(i) { let k = i; while (k >= 0 && !(pics[k] && pics[k].ready)) k--; if (k === shown) return; shown = k; if (k < 0) { ink.fillStyle = '#000'; ink.fillRect(0, 0, 1280, 720) } else ink.drawImage(pics[k], 0, 0, 1280, 720) }
-  function load() { const d = small ? 'opening-s' : 'opening'; if (small) { cv.width = 800; cv.height = 450; ink.scale(.625, .625) } const order = [...Array(N).keys()].sort((a, b) => (a % 8 ? a % 4 ? a % 2 ? 3 : 2 : 1 : 0) - (b % 8 ? b % 4 ? b % 2 ? 3 : 2 : 1 : 0) || a - b); let at = 0; const next = () => { if (at >= N) return; const i = order[at++], m = new Image(); m.onload = () => { m.ready = true; shown = -2; wakeUp(); next() }; m.onerror = next; m.src = `/media/${d}/${String(i + 1).padStart(3, '0')}.webp`; pics[i] = m }; for (let k = 0; k < 6; k++) next() }
+  function load() {
+    const slow = navigator.connection && (navigator.connection.saveData || /2g|3g/.test(navigator.connection.effectiveType)), d = small || slow ? 'opening-s' : 'opening'; if (small || slow) { cv.width = 800; cv.height = 450; ink.scale(.625, .625) }
+    const order = [...Array(N).keys()].sort((a, b) => (a % 8 ? a % 4 ? a % 2 ? 3 : 2 : 1 : 0) - (b % 8 ? b % 4 ? b % 2 ? 3 : 2 : 1 : 0) || a - b); let at = 0 // every eighth first: then it moves at once, only less finely
+    const next = () => { if (at >= N) return; const i = order[at++], m = pics[i] = new Image(); let t, free = false; const on = () => { clearTimeout(t); if (!free) { free = true; next() } }; m.fetchPriority = i % 8 ? 'low' : 'auto'; m.onload = () => { m.ready = true; shown = -2; wakeUp(); on() }; m.onerror = on; const go = k => { m.src = `/media/${d}/${String(i + 1).padStart(3, '0')}.webp${k ? '?' + k : ''}`; t = setTimeout(() => { if (!free) { free = true; next() } if (k < 4) go(k + 1) }, 5000) }; go(0) } // what gets stuck is asked for again
+    for (let k = 0; k < 8; k++) next()
+  }
   const LIT = [0, .04, .1, .12, .11, .12, .13, .12, .1, .09, .1, .5, .95, 1, 1, 1] // how much light the opening gives the room, from its first to its last picture
 
   // ---- the clips
-  const store = new Map(), screens = [...tv.querySelectorAll('video')], glass = [...phone.querySelectorAll('video')]; let scene = '', tvNow = null, phNow = null
-  const get = n => { if (!store.has(n)) store.set(n, fetch(`/media/${n}.mp4`).then(r => { if (!r.ok) throw r.status; return r.blob() }).then(b => URL.createObjectURL(b)).catch(() => { store.delete(n); return null })); return store.get(n) }
-  async function put(set, now, n) { if (now && now.clip === n) { now.currentTime = 0; return now } // the new clip only shows when it really has a picture, so the screen never flashes
-    const v = set[0] === now ? set[1] : set[0], u = await get(n); if (!u) return null; if (v.clip !== n) { v.src = u; v.clip = n } if (v.currentTime > .05) v.currentTime = 0; await new Promise(r => v.readyState > 2 ? r() : v.addEventListener('canplay', r, { once: true })); return v
+  const screens = [...tv.querySelectorAll('video')], glass = [...phone.querySelectorAll('video')], nap = t => new Promise(r => setTimeout(r, t)); let scene = '', tvNow = null, phNow = null
+  function aim(v, n) { // its first picture is there at once, and the clip begins as soon as enough of it has arrived
+    if (v.clip === n) return; v.clip = n; v.poster = `/media/first/${n}.jpg`; v.preload = 'auto'; clearInterval(v.watch); let k = 0, was = 0; const go = () => { v.src = `/media/${n}.mp4${k ? '?' + k : ''}`; v.load(); if (v.classList.contains('on')) v.play().catch(() => {}) }; go()
+    v.watch = setInterval(() => { const got = v.buffered.length ? v.buffered.end(v.buffered.length - 1) : 0; if (v.readyState > 2 || k > 4) { if (v.readyState > 3 || k > 4) clearInterval(v.watch); return } if (got > was) { was = got; return } k++; go() }, 4500) // stuck: ask again
   }
-  async function wait(set, now, n) { const v = set[0] === now ? set[1] : set[0]; if (v.clip === n || v.classList.contains('on')) return; const u = await get(n); if (u && !v.classList.contains('on') && v.clip !== n) { v.src = u; v.clip = n; v.preload = 'auto'; try { await v.play(); if (!v.classList.contains('on')) { v.pause(); v.currentTime = 0 } } catch { /* it starts when its scene comes */ } } } // started once unseen, then paused behind the one that plays: so its first picture is ready
+  const idle = (set, now) => set[0] === now ? set[1] : set[0]
+  async function put(set, now, n) { if (now && now.clip === n) { now.currentTime = 0; return now } const v = idle(set, now); aim(v, n); if (v.currentTime > .05) v.currentTime = 0; if (v.readyState < 3) await Promise.race([new Promise(r => v.addEventListener('canplay', r, { once: true })), nap(350)]); return v }
+  function wait(set, now, n) { const v = idle(set, now); if (!v.classList.contains('on')) aim(v, n) } // the next one loads behind the one that plays
   const swap = (set, v) => { for (const o of set) { o.classList.toggle('on', o === v); if (o !== v) setTimeout(() => { if (!o.classList.contains('on')) o.pause() }, 500) } }
   async function play(id) {
-    if (id === scene) return; scene = id; light(id); const c = CLIP[id]; if (!c) { swap(screens, null); tvNow = null; return } const [a, b] = await Promise.all([put(screens, tvNow, c[0]), c[1] ? put(glass, phNow, c[1]) : null]); if (id !== scene || !a) return; a.play().catch(() => {}); swap(screens, tvNow = a); if (b) { b.play().catch(() => {}); swap(glass, phNow = b) } const n = scenes[scenes.findIndex(s => s.id === id) + 1]; if (n) { const [x, z] = CLIP[n.id]; get(x); if (z) get(z); setTimeout(() => { if (scene !== id) return; wait(screens, tvNow, x); if (z && c[1]) wait(glass, phNow, z) }, 1600) } if (!c[1] && n && CLIP[n.id]?.[1]) put(glass, phNow, CLIP[n.id][1]).then(v => { if (v && scene === id) swap(glass, phNow = v) }) // the phone comes in with its screen on
+    if (id === scene) return; scene = id; light(id); const c = CLIP[id]; if (!c) { swap(screens, null); tvNow = null; return } const [a, b] = await Promise.all([put(screens, tvNow, c[0]), c[1] ? put(glass, phNow, c[1]) : null]); if (id !== scene || !a) return; a.play().catch(() => {}); swap(screens, tvNow = a); if (b) { b.play().catch(() => {}); swap(glass, phNow = b) } const n = scenes[scenes.findIndex(s => s.id === id) + 1]; if (n) setTimeout(() => { if (scene !== id) return; const [x, z] = CLIP[n.id]; wait(screens, tvNow, x); if (z && c[1]) wait(glass, phNow, z) }, 900); if (!c[1] && n && CLIP[n.id]?.[1]) put(glass, phNow, CLIP[n.id][1]).then(v => { if (v && scene === id) swap(glass, phNow = v) }) // the phone comes in with its screen on
   }
   function light(id, t) { const l = LIGHT[id], c = Array.isArray(l) ? (l.filter(x => x[0] <= (t || 0)).pop() || l[0])[1] : l; if (!c || c === light.now) return; light.now = c; const [a, b] = glow.children, next = a.className ? b : a; next.style.color = c; next.className = 'on'; (next === a ? b : a).className = '' } // two layers fade into each other: a colour that changes slowly would have to be painted again and again
   setInterval(() => { if (scene === 'walls' && tvNow) light('walls', tvNow.currentTime); if (CLIP[scene]?.[1] && tvNow && phNow && !phNow.paused && Math.abs(tvNow.currentTime - phNow.currentTime) > .12) tvNow.currentTime = phNow.currentTime }, 250)
@@ -64,5 +75,5 @@
   function wakeUp() { if (ready && !runs) { runs = true; requestAnimationFrame(step) } }
   function scroll() { goal = Math.max(0, scrollY - story.offsetTop); let id = 'boring'; for (const s of scenes) if (goal >= s.from - H * .12) id = s.id; if (id === 'wake' || id === 'boring') id = goal > wake[1] + H * .05 ? 'better' : id; if (goal > end + H * .9) { for (const v of [...screens, ...glass]) v.pause(); scene = 'gone' } else play(id); wakeUp() }
   function size() { plan(); scroll(); if (!ready) { ready = true; y = goal; paint() } else wakeUp() }
-  size(); addEventListener('scroll', scroll, { passive: true }); let was = innerWidth; addEventListener('resize', () => { if (small && innerWidth === was) return; /* only the address bar moved */ was = innerWidth; size() }); addEventListener('load', () => { size(); load(); lit.decode().catch(() => {}); wait(screens, null, 'home') }); calm.addEventListener('change', () => location.reload())
+  size(); addEventListener('scroll', scroll, { passive: true }); let was = innerWidth; addEventListener('resize', () => { if (small && innerWidth === was) return; /* only the address bar moved */ was = innerWidth; size() }); load(); wait(screens, null, 'home'); addEventListener('load', () => { size(); lit.decode().catch(() => {}) }); calm.addEventListener('change', () => location.reload())
 })()
