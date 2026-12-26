@@ -4,6 +4,7 @@ The website of [Dog on Loop TV](https://github.com/dogonloop/dog-on-loop-tv). Pl
 
 - `build.mjs` puts styles and scripts into the pages before they go online (`node build.mjs`, result in `dist/`).
 - `stage.js` holds the one TV that stays while you scroll. The table at its top says where it is in each scene.
+- Pictures and clips come from jsDelivr, straight from this repository. `media-at.txt` names the commit, and `build.mjs` keeps it up to date: commit and push `media/` first, then build. `tiny.json` holds the small pictures that show until the sharp ones are there.
 - `docs/` is the documentation.
 - `install.md` and `llms.txt` are for AI assistants.
 
