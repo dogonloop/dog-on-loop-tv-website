@@ -7,14 +7,14 @@
   "trailingSlash": true,
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "dog-on-loop-tv.vercel.app"
         }
       ],
-      "destination": "https://tv.dogonloop.com/:path*",
+      "destination": "https://tv.dogonloop.com/$1",
       "permanent": true
     },
     {
