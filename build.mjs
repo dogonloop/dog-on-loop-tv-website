@@ -6,6 +6,7 @@ const read = f => fs.readFileSync(f, 'utf8')
 
 // jsDelivr keeps files of one commit forever, so the pages name the commit that last changed media/. Push that one before going online.
 if (fs.existsSync('.git')) { const at = execFileSync('git', ['log', '-1', '--format=%H', '--', 'media'], { encoding: 'utf8' }).trim(); if (at !== read('media-at.txt').trim()) fs.writeFileSync('media-at.txt', at + '\n'); if (execFileSync('git', ['status', '--porcelain', '--', 'media'], { encoding: 'utf8' })) console.warn('media/ has changes that are not committed: jsDelivr does not know them yet') }
+{ let all = 0; const walk = d => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = d + '/' + e.name; if (e.isDirectory()) walk(p); else { const n = fs.statSync(p).size; all += n; if (n > 19.5e6) console.warn(p + ' is too big for jsDelivr (20 MB)') } } }; walk('media'); if (all > 48.5e6) console.warn(`media/ has ${(all / 1e6).toFixed(1)} MB. jsDelivr refuses projects over 50 MB: make something smaller`) }
 const far = `https://cdn.jsdelivr.net/gh/dogonloop/dog-on-loop-tv-website@${read('media-at.txt').trim()}/media/`, near = '/media/'
 
 // when jsDelivr can't be reached, every picture and clip on the page changes over to this server
